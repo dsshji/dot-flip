@@ -15,9 +15,9 @@ PLAYLIST = [
     "Color Your Night (Persona 3 Reload).mid",
     "Full Moon Full Life (Persona 3 Reload).mid",
     "Heaven (Persona 4) (1).mid",
+    "Take Over (Persona 5 Royal).mid",
     "Persona 3 Reload - When the Moon's Reaching Out Stars.mid",
     "Pull The Trigger (Persona Q2_ New Cinema Labyrinth).mid",
-    "Take Over (Persona 5 Royal).mid",
     "Wake Up, Get Up, Get Out There (Persona 5).mid",
 ]
 
@@ -63,6 +63,7 @@ def load_song(path):
     num = [n.number for n in notes]
     vel = [n.velocity for n in notes]
     dur = [n.duration for n in notes]
+    # print(*(n.program for n in notes), sep="\n") # for debugging
     return Song(Path(path).name, notes, bpm,
                 min(num), max(num), min(vel), max(vel), min(dur), max(dur))
 
