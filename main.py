@@ -5,15 +5,19 @@ from pathlib import Path
 
 from pen import Pen, STRIKE_HOLD, LINE_HOLD
 from songs import load_playlist
-import board            # or: import preview as board  (no hardware)
+import preview as board            # or: import preview as board  (no hardware)
 import sound
 
 NUM_ROWS = 28
 NUM_COLS = 28
 DISC_BUDGET = 120
 
-MIN_DISCS = 6
-MAX_ROWS = 5
+MIN_DISCS = 5
+MAX_DISCS = 15
+
+MAX_ROWS = 4
+MIN_ROWS = 1
+
 LINE_MIN_DUR = 0.1
 BOARD_FPS = 15
 BARS_PER_LAP = 3
@@ -21,6 +25,9 @@ PAUSE_MAX = 1.0
 SWOOSH_TIME = 1.5
 SWOOSH_HOLD = 0.15
 SONG_GAP = 4
+
+SWEEP_MIN_DUR = 0.4
+DOT_STRIKE = 1 / BOARD_FPS
 
 # remembers which song was playing, so a restart picks up there
 STATE_FILE = Path(__file__).resolve().parent / "last_song.txt"
@@ -45,6 +52,9 @@ def map_range(x, a, b, c, d):
 
 def js_round(x):
     return math.floor(x + 0.5)
+
+def lerp(a, b, t):
+  return a + (b - a) * t
 
 
 def save_song_index(i):
@@ -85,6 +95,7 @@ def tick():
     elapsed = time.monotonic() - start_time
     pen.begin_frame(elapsed)
     p = pen.col(elapsed)
+    f = math.floor(elapsed * BOARD_FPS)
 
     for n in active_notes:
         if n["end_time"] <= elapsed:
@@ -102,14 +113,17 @@ def tick():
     while next_note < len(song.notes) and song.notes[next_note].start <= elapsed:
         nd = song.notes[next_note]
         row = math.floor(map_range(nd.number, song.min_midi, song.max_midi, NUM_ROWS - 1, 0))
+        vn = (nd.velocity - song.min_vel) / (song.max_vel - song.min_vel) if song.max_vel > song.min_vel else 0.5
         lowness = row / (NUM_ROWS - 1)
         note = {
             "row": row,
             "pitch": nd.number,
             "channel": sound.note_on(nd.number, nd.velocity, nd.program, nd.is_drum),
+            "disks": js_round(lerp(MIN_DISCS, MAX_DISCS, vn)),
             "velocity": nd.velocity,
             "end_time": elapsed + nd.duration,
-            "thick": 1 + js_round((MAX_ROWS - 1) * lowness * lowness),
+            "thick": 1 + js_round((MAX_ROWS - 1) * lowness * lowness), 
+            "sweep": (nd.duration) >= SWEEP_MIN_DUR,
         }
         active_notes.append(note)
         new_notes.append(note)
@@ -118,19 +132,27 @@ def tick():
     # STRIKE + CONNECTOR for new notes
     new_notes.sort(key=lambda n: n["velocity"], reverse=True)
     for n in new_notes:
-        for k in range(MIN_DISCS):
-            pen.mark_thick(n["row"], p - k, max(n["end_time"], elapsed + STRIKE_HOLD), n["thick"])
+        for k in range(n["disks"]):
+            if n["sweep"] : pen.mark_thick(n["row"], p - k, elapsed + DOT_STRIKE, n["thick"])
+            else:
+                pen.mark_thick(n["row"], p - k, max(n["end_time"], elapsed + STRIKE_HOLD), n["thick"])
 
         prev = last_note
         if prev and prev["dur"] >= LINE_MIN_DUR and elapsed - prev["end_time"] < 0.5:
             c0 = pen.col(min(prev["end_time"], elapsed))
             for r, c in pen.line(c0, prev["row"], p, n["row"]):
-                pen.mark(r, c, elapsed + LINE_HOLD)
+                if n["sweep"] : pen.mark(r, c, elapsed + DOT_STRIKE)
+                else:
+                    pen.mark(r, c, elapsed + LINE_HOLD)
         last_note = {"row": n["row"], "end_time": n["end_time"], "dur": n["end_time"] - elapsed}
 
     # GROW sounding notes at the pen
     for n in sorted(active_notes, key=lambda n: n["velocity"], reverse=True):
-        pen.mark_thick(n["row"], p, n["end_time"], n["thick"])
+        if n["sweep"]:
+            if f % 2 == 0:      # only on even frames
+                pen.mark_thick(n["row"], p, elapsed + DOT_STRIKE, n["thick"])
+        else:
+            pen.mark_thick(n["row"], p, n["end_time"], n["thick"])
 
     # END OF SONG rest, then swoosh, then next song
     if next_note >= len(song.notes) and not active_notes:

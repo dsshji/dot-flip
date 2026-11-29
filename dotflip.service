@@ -1,5 +1,5 @@
 # Starts the piece on boot and restarts it if it crashes (e.g. USB unplugged).
-# If your Pi username isn't "dasha", change it in the 3 places below.
+
 # Install on the Pi:
 #   sudo cp dotflip.service /etc/systemd/system/
 #   sudo systemctl enable --now dotflip
