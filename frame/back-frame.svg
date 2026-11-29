@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1219.9 1219.9">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fff;
+      }
+
+      .cls-1, .cls-2 {
+        stroke: #231f20;
+        stroke-miterlimit: 10;
+      }
+
+      .cls-2 {
+        fill: none;
+      }
+    </style>
+  </defs>
+  <rect class="cls-1" x="85.54" y="57.19" width="1048.82" height="184.25"/>
+  <rect class="cls-1" x="85.54" y="366.17" width="1048.82" height="184.25"/>
+  <rect class="cls-1" x="85.54" y="669.48" width="1048.82" height="184.25"/>
+  <rect class="cls-1" x="85.54" y="978.45" width="1048.82" height="184.25"/>
+  <circle class="cls-1" cx="60.03" cy="34.52" r="5.67"/>
+  <circle class="cls-1" cx="60.03" cy="272.63" r="5.67"/>
+  <circle class="cls-1" cx="60.03" cy="337.82" r="5.67"/>
+  <circle class="cls-1" cx="60.03" cy="573.1" r="5.67"/>
+  <circle class="cls-1" cx="60.03" cy="638.3" r="5.67"/>
+  <circle class="cls-1" cx="60.03" cy="879.24" r="5.67"/>
+  <circle class="cls-1" cx="60.03" cy="944.44" r="5.67"/>
+  <circle class="cls-1" cx="60.03" cy="1182.55" r="5.67"/>
+  <circle class="cls-1" cx="1159.59" cy="34.52" r="5.67"/>
+  <circle class="cls-1" cx="1159.59" cy="272.63" r="5.67"/>
+  <circle class="cls-1" cx="1159.59" cy="337.82" r="5.67"/>
+  <circle class="cls-1" cx="1159.59" cy="573.1" r="5.67"/>
+  <circle class="cls-1" cx="1159.59" cy="638.3" r="5.67"/>
+  <circle class="cls-1" cx="1159.59" cy="879.24" r="5.67"/>
+  <circle class="cls-1" cx="1159.59" cy="944.44" r="5.67"/>
+  <circle class="cls-1" cx="1159.59" cy="1182.55" r="5.67"/>
+  <g>
+    <circle class="cls-1" cx="675.15" cy="34.52" r="5.67"/>
+    <circle class="cls-1" cx="675.15" cy="272.63" r="5.67"/>
+    <circle class="cls-1" cx="675.15" cy="337.82" r="5.67"/>
+    <circle class="cls-1" cx="675.15" cy="573.1" r="5.67"/>
+    <circle class="cls-1" cx="675.15" cy="638.3" r="5.67"/>
+    <circle class="cls-1" cx="675.15" cy="879.24" r="5.67"/>
+    <circle class="cls-1" cx="675.15" cy="944.44" r="5.67"/>
+    <circle class="cls-1" cx="675.15" cy="1182.55" r="5.67"/>
+    <circle class="cls-1" cx="544.75" cy="34.52" r="5.67"/>
+    <circle class="cls-1" cx="544.75" cy="272.63" r="5.67"/>
+    <circle class="cls-1" cx="544.75" cy="337.82" r="5.67"/>
+    <circle class="cls-1" cx="544.75" cy="573.1" r="5.67"/>
+    <circle class="cls-1" cx="544.75" cy="638.3" r="5.67"/>
+    <circle class="cls-1" cx="544.75" cy="879.24" r="5.67"/>
+    <circle class="cls-1" cx="544.75" cy="944.44" r="5.67"/>
+    <circle class="cls-1" cx="544.75" cy="1182.55" r="5.67"/>
+  </g>
+  <rect class="cls-2" x=".5" y=".5" width="1218.9" height="1218.9"/>
+</svg>
