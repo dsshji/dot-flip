@@ -14,7 +14,7 @@ DRUM_CHANNEL = 9
 
 # --- Pi / FluidSynth  ---
 FS_GAIN = 0.4
-ALSA_DEVICE = None
+ALSA_DEVICE = "hw:Headphones"
 SOUNDFONTS = [
     "/usr/share/sounds/sf2/FluidR3_GM.sf2",
     "/usr/share/sounds/sf2/default-GM.sf2",
