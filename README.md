@@ -6,7 +6,7 @@ Flip-dot displays were built for train stations and airport boards. This one fol
 
 **43 × 43 cm** · 28 × 28 discs · Raspberry Pi 3 B+ · speaker
 
-[![Both Sides – flip-dot Persona piece](https://img.youtube.com/vi/SRrXYDAGMII/maxresdefault.jpg)](https://youtu.be/SRrXYDAGMII)
+[![Both Sides – flip-dot Persona piece](https://img.youtube.com/vi/jxHpeLITDCo/maxresdefault.jpg)](https://youtu.be/jxHpeLITDCo)
 
 ## Digital prototype
 
